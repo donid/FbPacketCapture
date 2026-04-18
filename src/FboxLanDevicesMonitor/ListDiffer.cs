@@ -32,7 +32,7 @@ namespace DnblCore
 				IEnumerable<T> rows1,
 				IEnumerable<T> rows2,
 				Func<T, TKEY> keySelector,
-				Func<T, T, TDIFFINFO?> itemComparer)
+				Func<T, T, TDIFFINFO?> itemComparer) where TKEY : notnull
 		{
 			var res = new DiffResults<T, TDIFFINFO>();
 
@@ -45,7 +45,7 @@ namespace DnblCore
 			foreach (T current2 in rows2)
 			{
 				TKEY key2 = keySelector(current2);
-				if (dict1.TryGetValue(key2, out T foundValue1))
+				if (dict1.TryGetValue(key2, out T? foundValue1))
 				{
 					TDIFFINFO? itemCmpRes = itemComparer(foundValue1, current2);
 					if (itemCmpRes != null)

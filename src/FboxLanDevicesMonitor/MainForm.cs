@@ -102,7 +102,7 @@ namespace FboxLanDevicesMonitor
 
 		private void CreateConnectionSettingsAndFboxClient()
 		{
-			NetworkCredential savedCredential = CredentialManager.GetCredentials(_credManTarget);
+			NetworkCredential? savedCredential = CredentialManager.GetCredentials(_credManTarget);
 			string hostName = ConfigurationManager.AppSettings["FbHostName"];
 			string userName = string.Empty;
 			string password = string.Empty;
@@ -428,7 +428,7 @@ namespace FboxLanDevicesMonitor
 			}
 		}
 
-		private void DiagnosisShellHandler(object sender, EventArgs e)
+		private void DiagnosisShellHandler(object? sender, EventArgs e)
 		{
 			DXMenuItem? menuItem = sender as DXMenuItem;
 			if (menuItem == null)
@@ -448,16 +448,16 @@ namespace FboxLanDevicesMonitor
 			}
 		}
 
-		private void CopyNameUrlHandler(object sender, EventArgs e)
+		private void CopyNameUrlHandler(object? sender, EventArgs e)
 		{
 			CopyUrlHandler(sender, e, true);
 		}
-		private void CopyIpUrlHandler(object sender, EventArgs e)
+		private void CopyIpUrlHandler(object? sender, EventArgs e)
 		{
 			CopyUrlHandler(sender, e, false);
 		}
 
-		private void CopyUrlHandler(object sender, EventArgs e, bool useHostName)
+		private void CopyUrlHandler(object? sender, EventArgs e, bool useHostName)
 		{
 			DXMenuItem? menuItem = sender as DXMenuItem;
 			if (menuItem == null)
@@ -479,7 +479,7 @@ namespace FboxLanDevicesMonitor
 			e.Menu.Items.Add(menuItem);
 		}
 
-		private void MacLookupHandler(object sender, EventArgs e)
+		private void MacLookupHandler(object? sender, EventArgs e)
 		{
 			WebClient client = new WebClient();
 			DXMenuItem? menuItem = sender as DXMenuItem;
