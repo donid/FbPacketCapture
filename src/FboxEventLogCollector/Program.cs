@@ -17,8 +17,18 @@ namespace FboxEventLogCollector
 				//.AddEnvironmentVariables()
 				.Build();
 
-			string credManTarget = config["CredManTarget"];
-			string csvFilePath = config["TargetFilePath"];
+			string? credManTarget = config["CredManTarget"];
+			if (credManTarget == null)
+			{
+				Console.WriteLine($"CredManTarget not found in config!");
+				Environment.Exit(-1);
+			}
+			string? csvFilePath = config["TargetFilePath"];
+			if (csvFilePath == null)
+			{
+				Console.WriteLine($"TargetFilePath not found in config!");
+				Environment.Exit(-1);
+			}
 
 			var cred = CredentialManager.GetCredentials(credManTarget);
 			if (cred == null)

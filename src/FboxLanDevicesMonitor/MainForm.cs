@@ -103,7 +103,7 @@ namespace FboxLanDevicesMonitor
 		private void CreateConnectionSettingsAndFboxClient()
 		{
 			NetworkCredential? savedCredential = CredentialManager.GetCredentials(_credManTarget);
-			string hostName = ConfigurationManager.AppSettings["FbHostName"];
+			string hostName = ConfigurationManager.AppSettings["FbHostName"]??"fritz.box";
 			string userName = string.Empty;
 			string password = string.Empty;
 			if (savedCredential != null)

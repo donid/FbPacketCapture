@@ -205,7 +205,7 @@ namespace UnitTests
 		}
 		private static NetworkCredential GetCredentials()
 		{
-			return CredentialManager.GetCredentials("FbPacketCapture_User_FritzBox");
+			return CredentialManager.GetCredentials("FbPacketCapture_User_FritzBox")!;
 		}
 	}
 }

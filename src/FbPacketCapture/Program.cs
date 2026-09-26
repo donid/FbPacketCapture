@@ -34,7 +34,7 @@ namespace FbPacketCapture
 			string credManTarget = options.CredManTarget;
 			Console.WriteLine($"Using CredManTarget: '{credManTarget}'");
 
-			NetworkCredential savedCredential = CredentialManager.GetCredentials(credManTarget);
+			NetworkCredential? savedCredential = CredentialManager.GetCredentials(credManTarget);
 			if (savedCredential == null)
 			{
 				// null: Credentials not found
@@ -44,7 +44,7 @@ namespace FbPacketCapture
 				string message = "Enter credentials of a FritzBox user account" + Environment.NewLine + "with permission to change FritzBox settings";
 
 				bool credentialsShouldBeSaved = true;// false: 'save cred' checkbox will be hidden!
-				NetworkCredential enteredCredentials = CredentialManager.PromptForCredentials(credManTarget, ref credentialsShouldBeSaved, message, dialogCaption);
+				NetworkCredential? enteredCredentials = CredentialManager.PromptForCredentials(credManTarget, ref credentialsShouldBeSaved, message, dialogCaption);
 				if (enteredCredentials == null)
 				{
 					// user clicked 'cancel'
