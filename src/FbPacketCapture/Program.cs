@@ -59,6 +59,12 @@ namespace FbPacketCapture
 				savedCredential = enteredCredentials;
 			}
 
+			// see interface_names.txt or: https://github.com/jpluimers/fritzcap/blob/master/fritzcap-interfaces-table.md
+			// "3-0" "Routing-Interface" -> voip-captures were incomplete!!! had a lot of gaps
+			string interfaceName = options.InterfaceName;//"2-1";// "InternetConnection-Interface"
+			Console.WriteLine($"Using interface name: '{interfaceName}'");
+
+
 			Console.WriteLine("Press any key to exit after capture has stopped");
 			Console.WriteLine("Getting session-id...");
 
@@ -82,24 +88,30 @@ namespace FbPacketCapture
 			}
 
 			CancellationTokenSource cts = new CancellationTokenSource();
-			// see interface_names.txt
-			//string interfaceName = "3-0";// "Routing-Interface" -> voip-captures were incomplete!!! had a lot of gaps
-			string interfaceName = "2-1";// "InternetConnection-Interface"
 			Stream input = fbClient.GetPcapStreamAsync(sessionId, interfaceName, cts).GetAwaiter().GetResult();
 
-			/*
-			const string pipeName = "FritzCapturePipe";
-			var output = new NamedPipeServerStream(pipeName); // Wireshark needs a named pipe
-			Console.WriteLine("Starting Wireshark...");
-			Process.Start(wiresharkExePath, @"-k -i\\.\pipe\" + pipeName);
-			output.WaitForConnection();
 			const int bufferSize = 81920;
-			input.CopyToAsync(output, bufferSize, cts.Token);
-			*/
-			Console.WriteLine("Saving pcap-file - press any key to stop");
-			FileStream output = File.Create(@"e:\delme.pcap");
-			const int bufferSize = 81920;
-			input.CopyToAsync(output, bufferSize, cts.Token);
+			string captureFilePath = options.CaptureFilePath??"";
+			if (captureFilePath=="")
+			{
+				const string pipeName = "FritzCapturePipe";
+				var output = new NamedPipeServerStream(pipeName); // Wireshark needs a named pipe
+				Console.WriteLine("Starting Wireshark...");
+				Process.Start(wiresharkExePath, @"-k -i\\.\pipe\" + pipeName);
+				output.WaitForConnection();
+				input.CopyToAsync(output, bufferSize, cts.Token);
+			}
+			else
+			{
+				if (File.Exists(captureFilePath))
+				{
+					Console.WriteLine("Capture file already exists: '" + captureFilePath + "' - please delete it first.");
+					return;
+				}
+				Console.WriteLine("Saving pcap-file - press any key to stop");
+				FileStream output = File.Create(captureFilePath);
+				input.CopyToAsync(output, bufferSize, cts.Token);
+			}
 
 			Console.ReadKey();
 			cts.Cancel();

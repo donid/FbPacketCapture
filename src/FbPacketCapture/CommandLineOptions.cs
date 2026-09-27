@@ -18,11 +18,19 @@ namespace FbPacketCapture
 		[Option('w', "WiresharkExePath", Required = false, Default = @"C:\Program Files\Wireshark\Wireshark.exe", HelpText = "Full path to 'Wireshark.exe'")]
 		public string WiresharkExePath { get; } = @"C:\Program Files\Wireshark\Wireshark.exe";
 
+		[Option('c', "CaptureFilePath", Required = false, Default = @"", HelpText = "Full path to where the capture should be saved")]
+		public string CaptureFilePath { get; } = "";
 
-		public CommandLineOptions(string credManTarget, string wiresharkExePath)
+		[Option('i', "InterfaceName", Required = false, Default = "2-1", HelpText = "Name of FritzBox network interface - default: '2-1'='InternetConnection-Interface'")]
+		public string InterfaceName { get; } = "2-1";
+
+
+		public CommandLineOptions(string credManTarget, string wiresharkExePath, string captureFilePath, string interfaceName)
 		{
 			CredManTarget = credManTarget;
 			WiresharkExePath = wiresharkExePath;
+			CaptureFilePath = captureFilePath;
+			InterfaceName = interfaceName;
 		}
 
 

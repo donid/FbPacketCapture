@@ -1,7 +1,8 @@
 {
   "profiles": {
     "FbPacketCapture": {
-      "commandName": "Project"
+      "commandName": "Project",
+      "commandLineArgs": "-i 1-lan"
     }
   }
 }
