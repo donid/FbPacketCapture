@@ -23,9 +23,9 @@
     <None Remove="Properties\licenses.licx" />
     <PackageReference Include="AdysTech.CredentialManager" Version="3.1.0" />
     <PackageReference Include="DevExpress.Win" Version="25.1.5" />
-    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.12" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.12" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.12" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.16" />
     <PackageReference Include="PS.FritzBox.API" Version="1.2.4" />
   </ItemGroup>
   <ItemGroup>

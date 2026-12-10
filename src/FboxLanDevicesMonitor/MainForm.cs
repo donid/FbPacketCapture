@@ -68,7 +68,7 @@ namespace FboxLanDevicesMonitor
 		{
 			InitializeComponent();
 			s_mainFormInstance = this;
-			_credManTarget = ConfigurationManager.AppSettings["CredentialManagerTarget"];
+			_credManTarget = ConfigurationManager.AppSettings["CredentialManagerTarget"]??"";
 
 			//todo: use Serilog instead? -> AddSerilog()
 			var factory = LoggerFactory.Create(builder => builder.AddDebug());

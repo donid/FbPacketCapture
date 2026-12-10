@@ -2,9 +2,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Text;
 using System.Text.Json;
-using System.Threading.Tasks;
 
 namespace FboxSharp
 {
@@ -24,9 +22,9 @@ namespace FboxSharp
 	{
 
 		public DateTime Timestamp { get; init; }
-		public string LogMessage { get; init; } = String.Empty;
-		public LogCategory Category { get; init; }=LogCategory.Unknown;
-		public int EventTypeId { get; init; }=0;
+		public string LogMessage { get; init; } = "";
+		public LogCategory Category { get; init; } = LogCategory.Unknown;
+		public int EventTypeId { get; init; } = 0;
 
 
 		public static readonly string cFboxTimestampFormat = "dd.MM.yy HH:mm:ss";
@@ -43,7 +41,7 @@ namespace FboxSharp
 				JsonElement[] parts = jsonElement.EnumerateArray().ToArray();
 
 				int.TryParse(parts[2].GetString(), out int lc);
-				LogCategory logCategory = FboxLogEntry.LogCategoryFromInt(lc);
+				LogCategory logCategory = LogCategoryFromInt(lc);
 
 				string? timeAndMessage = parts[0].GetString();
 				if (timeAndMessage == null)
@@ -52,14 +50,14 @@ namespace FboxSharp
 				}
 				int.TryParse(parts[1].GetString(), out int eventTypeId);
 
-				logEntries.Add(FboxLogEntry.CreateFromFritzLogMessage(timeAndMessage, logCategory, eventTypeId));
+				logEntries.Add(CreateFromFritzLogMessage(timeAndMessage, logCategory, eventTypeId));
 			}
 			return logEntries.AsReadOnly();
 		}
 
 		public static FboxLogEntry CreateFromFritzLogLine(string line)
 		{
-			return CreateFromFritzLogMessage(line, LogCategory.Unknown,0);
+			return CreateFromFritzLogMessage(line, LogCategory.Unknown, 0);
 		}
 
 		public static FboxLogEntry CreateFromFritzLogMessage(string message, LogCategory category, int eventTypeId)
@@ -71,8 +69,8 @@ namespace FboxSharp
 			{
 				Timestamp = DateTime.ParseExact(timestampString, cFboxTimestampFormat, CultureInfo.InvariantCulture),
 				LogMessage = logTextString,
-				Category=category,
-				EventTypeId=eventTypeId
+				Category = category,
+				EventTypeId = eventTypeId
 			};
 			return result;
 		}

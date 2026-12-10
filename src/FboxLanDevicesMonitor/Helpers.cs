@@ -27,7 +27,7 @@ namespace FboxLanDevicesMonitor
 
 		public static int CompareIPAddress(IPAddress address1, IPAddress address2)
 		{
-			IStructuralComparable c = ((IStructuralComparable)address1.GetAddressBytes());
+			IStructuralComparable c = address1.GetAddressBytes();
 			int result = c.CompareTo(address2.GetAddressBytes(), Comparer<byte>.Default);
 			return result;
 		}
@@ -103,19 +103,18 @@ namespace FboxLanDevicesMonitor
 			//string.Join(", ", changedEntry.DiffInfo);
 			foreach (string propertyName in changedEntry.DiffInfo)
 			{
-				string oldValue = GetPropertyValue(changedEntry.Item1, propertyName).ToString();
-				string newValue = GetPropertyValue(changedEntry.Item2, propertyName).ToString();
+				string? oldValue = GetPropertyValue(changedEntry.Item1, propertyName)?.ToString();
+				string? newValue = GetPropertyValue(changedEntry.Item2, propertyName)?.ToString();
 				stringBuilder.Append($"{propertyName} '{oldValue}' -> '{newValue}' | ");
 			}
 			return stringBuilder.ToString();
 		}
 
-		public static object GetPropertyValue(object source, string propertyName)
+		public static object? GetPropertyValue(object source, string propertyName)
 		{
-			PropertyInfo property = source.GetType().GetProperty(propertyName);
-			return property.GetValue(source, null);
+			PropertyInfo? property = source.GetType().GetProperty(propertyName);
+			return property?.GetValue(source, null);
 		}
-
 
 
 	}
